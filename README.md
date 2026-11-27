@@ -4,7 +4,7 @@
 
 No install, no backend, no account. The whole app is a single HTML file.
 
-**Live demo:** `https://<your-username>.github.io/<your-repo>/`
+**Live demo:** https://ashishsaud2025.github.io/Git-Dojo/
 
 <!-- Add a screenshot or GIF here, e.g. ![Git Dojo screenshot](docs/screenshot.png) -->
 
@@ -41,8 +41,8 @@ No install, no backend, no account. The whole app is a single HTML file.
 Just open the file in a browser:
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/ashishsaud2025/Git-Dojo.git
+cd Git-Dojo
 open index.html        # macOS; on Linux use xdg-open, on Windows use start
 ```
 
