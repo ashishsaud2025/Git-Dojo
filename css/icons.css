@@ -1,0 +1,6 @@
+/* css/icons.css: Material Symbols icons. Hidden until the icon font has loaded. */
+/* icons (Material Symbols, hidden until the font has loaded) */
+.ms{display:none;font-family:'Material Symbols Outlined';font-size:18px;width:18px;height:18px;overflow:hidden;line-height:1;flex:none;font-weight:400;letter-spacing:0}
+html.icf .ms{display:inline-block}
+html.icf #rs::before,html.icf #hb::before,html.icf #tb::before,html.icf #asb::before{font-family:'Material Symbols Outlined';font-size:16px;width:16px;height:16px;overflow:hidden;vertical-align:-3px;margin-right:5px;letter-spacing:0;display:inline-block;line-height:1}
+html.icf #rs::before{content:'restart_alt'}html.icf #hb::before{content:'lightbulb'}html.icf #tb::before{content:'menu_book'}html.icf #asb::before{content:'workspace_premium'}

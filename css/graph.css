@@ -1,0 +1,23 @@
+/* css/graph.css: Commit graph. */
+/* commit graph */
+#gw{flex:1;overflow:auto;position:relative;min-height:200px;background:radial-gradient(rgba(223,226,238,.15) 1.5px,transparent 1.5px) 0 0/24px 24px,var(--ink)}
+#graph{position:relative}
+svg{position:absolute;left:0;top:0;pointer-events:none}
+.n{position:absolute;transform:translateX(-50%);text-align:center;width:96px;animation:pop .4s;background:none;border:0;padding:0;border-radius:6px;color:var(--tx);font:inherit;cursor:pointer}
+.n:hover{background:none;color:var(--tx)}
+.n i{display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 2px;border:3px solid var(--ink);box-shadow:0 0 0 3px rgba(223,226,238,.2);transition:box-shadow .15s}
+.n:hover i,.n:focus-visible i{box-shadow:0 0 0 3px var(--tx)}
+.n b{display:block;font:600 12px var(--mono);color:var(--mu)}
+.n span{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx)}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) scale(.3)}}
+.lb{position:absolute;transform:translateX(-50%);padding:2px 9px;border-radius:4px;font:600 12px/18px var(--mono);color:var(--ink);white-space:nowrap;transition:left .6s cubic-bezier(.4,0,.2,1),top .6s cubic-bezier(.4,0,.2,1)}
+.lb.cur{outline:2px solid var(--tx);outline-offset:1px}
+.lb.tg{background:var(--line);color:var(--tx)}
+.lb.rem{padding:1px 8px;border:1px dashed var(--mu);background:transparent;color:var(--tx)}
+.lb.head{background:var(--tx);color:var(--ink);letter-spacing:.04em}
+#empty{display:grid;position:absolute;inset:0;place-content:center;justify-items:center;gap:8px;padding:24px;text-align:center;color:var(--mu);line-height:1.5}
+#empty b{font:600 18px var(--display);color:var(--tx)}
+#empty p{margin:0;max-width:46ch}
+#empty code{background:var(--pn);border:1px solid var(--bd);border-radius:4px;padding:1px 5px;font-size:12.5px;color:var(--code)}
+#empty button{margin-top:6px}
+#empty[hidden],#ei[hidden],#hint[hidden]{display:none}

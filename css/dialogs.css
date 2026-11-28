@@ -1,0 +1,24 @@
+/* css/dialogs.css: Dialogs: theory, predict, editor, assessment. */
+/* dialogs (theory, predict, editor, assessment) */
+#th,#pq,#ed,#as{position:fixed;inset:0;display:none;background:rgba(10,14,22,.74);padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px;justify-content:center;align-items:center}
+#th.on,#pq.on,#ed.on,#as.on{display:flex}
+#th{z-index:40}#pq{z-index:41}#ed{z-index:42}#as{z-index:43}
+.tbx{background:var(--pn);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.6);max-width:780px;width:100%;max-height:100%;display:flex;flex-direction:column}
+.tbx.w-s{max-width:520px}.tbx.w-m{max-width:660px}.tbx.w-l{max-width:740px}
+.pd{padding:16px}.scr{max-height:86vh;overflow:auto}
+.tf{padding:8px;border-top:1px solid var(--bd);text-align:right}
+.tt{display:flex;gap:4px;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--bd)}
+.tt button{padding:3px 9px;font-size:13px}
+.tt button:hover{background:var(--raise2)}
+.tt button.a{background:#8083ff;color:#0d0096;border-color:#8083ff}
+#tc{overflow:auto;padding:4px 16px 16px;line-height:1.55}
+#tc p,#tc li{max-width:72ch}
+#tc h3{margin:12px 0 4px}
+#tc code{background:var(--ink);border:1px solid var(--bd);border-radius:4px;padding:0 4px;font-size:12.5px;color:var(--code)}
+#tc table{border-collapse:collapse;width:100%;font-size:13px}
+#tc td,#tc th{border:1px solid var(--bd);padding:4px 8px;text-align:left;vertical-align:top}
+#tc .tip{background:var(--raise);border-left:3px solid var(--ac);border-radius:0 8px 8px 0;padding:6px 10px;margin:8px 0}
+#ed textarea{width:100%;height:250px;font:12.5px/1.5 var(--mono);background:var(--ink);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:8px;resize:vertical}
+#as table{border-collapse:collapse;width:100%;font-size:12.5px}
+#as td,#as th{border-bottom:1px solid var(--bd);padding:3px 6px;text-align:left}
+#as h3{margin:12px 0 4px}

@@ -1,0 +1,13 @@
+/* css/topbar.css: Top bar: drill picker, hint, theory, assessment buttons. */
+/* top bar */
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 24px;min-height:56px;background:rgba(15,19,28,.94);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:20}
+#mn{display:none;align-items:center;gap:6px}
+.seg{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}
+.seg button,.seg select{border:0;border-radius:0;background:var(--ink);padding:6px 10px}
+.seg button:hover{background:var(--raise2)}
+.seg #sel{border-left:1px solid var(--line);border-right:1px solid var(--line);min-width:0;flex:1 1 auto}
+#rs:hover{color:var(--bad)}
+#asb{margin-left:auto;background:#8083ff;color:#0d0096;border-color:transparent;font-weight:600;padding:7px 14px}
+#asb:hover{background:var(--ac);color:#1000a9}
+#pg{background:var(--raise2);padding:3px 10px;border-radius:999px;font:600 12px var(--mono);color:var(--ok)}
+body.as #hb,body.as #rs,body.as #nx,body.as #tb{display:none}

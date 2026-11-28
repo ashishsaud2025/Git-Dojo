@@ -1,0 +1,7 @@
+/* css/buttons.css: Buttons and selects. */
+/* buttons and selects */
+button,select{font:500 13px Inter,system-ui,sans-serif;color:var(--soft);background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+button:hover{background:var(--raise2);color:var(--tx)}
+button:not(.n):active{transform:translateY(1px)}
+button:disabled,select:disabled{opacity:.5;cursor:default}
+select{background:var(--ink);color:var(--tx);font:500 13px var(--mono);max-width:340px}

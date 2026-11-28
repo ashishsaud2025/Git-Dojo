@@ -1,0 +1,30 @@
+/* css/inspector.css: Inspector under the graph (files, branches, commits). */
+/* inspector under the graph */
+.side{background:var(--ink);flex:none}
+.side>div{display:none;padding:8px 16px;min-height:100px;max-height:190px;overflow:auto;font-size:13px;line-height:1.5;color:var(--soft)}
+.side>div.on{display:block}
+.side>div.it{display:flex;gap:2px;padding:0 8px;min-height:0;max-height:none;height:40px;overflow-x:auto;overflow-y:hidden;background:var(--pn);align-items:stretch}
+.side>div div{min-height:0;max-height:none;overflow:visible;padding:1px 0}
+.side small{color:var(--mu)}
+.it button{height:100%;padding:0 12px;color:var(--soft);background:none;border:0;border-bottom:2px solid transparent;border-radius:0;font:600 12.5px Inter,sans-serif;white-space:nowrap}
+.it button:hover{background:none;color:var(--tx)}
+.it button.a{background:var(--raise);color:var(--ac);border-bottom-color:var(--ac)}
+.ft{font:12.5px/1.6 var(--mono);width:max-content;min-width:100%}
+.fr{display:grid;grid-template-columns:minmax(150px,1fr) repeat(3,96px);column-gap:8px;align-items:baseline}
+.fr>span{white-space:pre;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.fh{color:var(--mu);font-weight:600}
+.fn{color:var(--tx)}.fn.d,.fh .fn{color:var(--ac)}
+.ft .df{background:rgba(192,193,255,.14);border-radius:3px}
+.mx{border-collapse:collapse;width:100%;font:12.5px var(--mono);margin-bottom:4px}
+.mx th,.mx td{border:1px solid var(--bd);padding:3px 8px;text-align:left}
+.mx td.df{background:rgba(192,193,255,.14)}
+.u{color:var(--bad)}.m{color:var(--warn)}.s{color:var(--ok)}
+#cx{max-height:230px}
+#cx .mx tr.c{cursor:pointer}
+#cx .mx tr.c.on td{background:color-mix(in srgb,var(--ac) 18%,transparent)}
+#cx .dd{display:block;white-space:pre-wrap;font:12.5px var(--mono);margin:2px 0}
+#cx .dd .a{color:var(--ok)}#cx .dd .r{color:#ef4444}
+#cx a{color:var(--ac);cursor:pointer;text-decoration:underline}
+.lost{color:var(--warn)}
+.sm{color:var(--mu);font-size:12px}
+.lab{font:600 12px Inter,sans-serif;color:var(--mu)}

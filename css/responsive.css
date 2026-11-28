@@ -1,0 +1,21 @@
+/* css/responsive.css: Responsive rules: tablet (sidebar becomes a drawer) and phone (panels stack). */
+/* tablet: sidebar becomes a drawer */
+@media(max-width:1000px){
+ body{padding-left:0}
+ #sb{display:none}
+ body.sbo #sb{display:flex}
+ body.sbo #sc{display:block}
+ #mn{display:inline-flex}
+ .bar{padding:8px 12px}
+ .seg{flex:1 1 55%}
+ main{padding:12px;gap:12px}
+ .task{padding:10px 12px;flex-wrap:wrap}
+ .chips{max-width:none;justify-content:flex-start}
+}
+/* phone: stack the panels and let the page scroll */
+@media(max-width:800px){
+ html,body{height:auto;min-height:100%}
+ main{grid-template-columns:1fr;flex:none}
+ #term{flex:none;height:min(48vh,380px);min-height:260px}
+ .pn:not(#term){min-height:480px}
+}

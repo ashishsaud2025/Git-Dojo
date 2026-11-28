@@ -2,7 +2,7 @@
 
 **Learn Git by doing.** Git Dojo is a browser-based Git trainer. You type real Git commands into a simulated terminal, watch the commit graph and file states change live, and clear drills to rank up from *Initiate* to *Sensei*.
 
-No install, no backend, no account. The whole app is a single HTML file.
+No install, no backend, no account, no build step. It is plain HTML, CSS and JavaScript split into small, focused files.
 
 **Live demo:** https://ashishsaud2025.github.io/Git-Dojo/
 
@@ -79,22 +79,37 @@ The in-app **Simulator coverage** theory page has the full, current list.
 
 ## Tech notes
 
-- Single self-contained HTML file with inline CSS and JavaScript. No frameworks, no build step, no dependencies to install.
+- Plain HTML, CSS and JavaScript, split by concern (see [Project structure](#project-structure)). No frameworks, no build step, no dependencies to install. Scripts are classic `<script>` tags, so the app also works when you open `index.html` straight from disk.
 - Progress (cleared drills, assessment history, any unfinished assessment) is saved in your browser's `localStorage`. Clearing site data resets it.
 - Fonts (Geist, Inter, JetBrains Mono) and icons (Material Symbols) load from Google Fonts. If they are unavailable, the app falls back to system fonts and hides the icons, and everything still works.
-- Theming is controlled by the CSS variables at the top of the file's stylesheet.
+- Theming is controlled by the CSS variables at the top of `css/tokens-and-base.css`.
 
 ## Project structure
 
 ```
 .
-├── index.html    # the entire app
+├── index.html            page markup and the list of CSS/JS files to load
+├── css/                  one stylesheet per area of the screen
+├── js/
+│   ├── core/             the simulated repository: state, refs, .gitignore, paths
+│   ├── git/
+│   │   ├── commands/     one file per group of git subcommands (add, commit, merge, ...)
+│   │   └── lib/          shared logic: diff, blame, rebase engine, plumbing, ...
+│   ├── shell/commands/   ls, cat, echo, hub, help, ...
+│   ├── drills/           the exercises, grouped by track
+│   ├── data/             theory topics (one file each) and the drill-to-topic map
+│   ├── ui/               terminal, graph, inspector, theory dialog, sidebar
+│   ├── assessment/       the final assessment
+│   └── main.js           start-up
+├── docs/ARCHITECTURE.md  how it fits together, and how to add commands and drills
 └── README.md
 ```
 
+To simulate another Git command, register a handler in `js/git/commands/` with `registerGitCommand(...)`. The step-by-step guide, including how to add drills and theory topics, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Contributing
 
-Issues and pull requests are welcome. Good starting points: new drills, clearer hints, more simulated commands, or fixes where the simulator behaves differently from real Git.
+Issues and pull requests are welcome. Good starting points: new drills, clearer hints, more simulated commands, or fixes where the simulator behaves differently from real Git. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first; it explains the load order and how to add a command, drill or theory topic.
 
 ## License
 

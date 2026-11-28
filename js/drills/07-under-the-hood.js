@@ -1,0 +1,11 @@
+/**
+ * js/drills/07-under-the-hood.js
+ * .git internals and plumbing commands. Each drill: t (title), d (description), setup
+ * (commands run first), ck (solved check), h (hint), r (1 = rescue).
+ */
+
+const DRILLS_UNDER_THE_HOOD = [
+  { t: "HEAD is just a file", d: "Git keeps its state in plain files inside <b>.git</b>. Run <code>ls .git</code> and <code>cat .git/HEAD</code> to see where HEAD points. Then detach HEAD by hand: write the hash of the commit <b>second</b> into that file with <code>echo &lt;hash&gt; &gt; .git/HEAD</code>. Git does not touch your files, which is why <code>git status</code> now shows differences. <code>git switch main</code> goes back.", setup: B4(), h: "git log --oneline → echo <hash of second> > .git/HEAD", ck: () => !S.head.ref && msgOf(S.head.id) == "second" },
+  { t: "A branch is a file", d: "A branch is just a small file holding a commit hash. Create a branch named <b>hotfix</b> that points at the commit <b>v1 release</b> without any git branch command: look at <code>ls .git/refs/heads</code> and <code>cat .git/refs/heads/main</code> for the format, then write the hash with <code>echo &lt;hash&gt; &gt; .git/refs/heads/hotfix</code>.", setup: ["git init", ...mkc("app.txt", "1", "v1 release"), ...mkc("app.txt", "2", "work in progress"), ...mkc("app.txt", "3", "more work")], h: "git log --oneline → echo <hash of v1 release> > .git/refs/heads/hotfix → git branch", ck: () => !!S.br.hotfix && msgOf(S.br.hotfix) == "v1 release" },
+  { t: "Recover a file with plumbing", r: 1, d: "The text of <b>secret.txt</b> was committed once, then removed in the next commit. Recover it using only plumbing: find the old commit with <code>git log --oneline</code>, list its files with <code>git ls-tree &lt;hash&gt;</code>, read the file object with <code>git cat-file -p &lt;blob-hash&gt;</code>, then save that text as <b>restored.txt</b> and commit it.", setup: ["git init", ...mkc("app.txt", "1", "add app"), ...mkc("secret.txt", "OPEN-SESAME", "add secret"), "git rm secret.txt", 'git commit -m "remove secret"'], h: "git log --oneline → git ls-tree <hash of add secret> → git cat-file -p <blob hash> → echo <text> > restored.txt → git add . → git commit", ck: () => tree(hid())["restored.txt"] == "OPEN-SESAME" && chain(hid()).length == 4 }
+];
