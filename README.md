@@ -113,4 +113,4 @@ Issues and pull requests are welcome. Good starting points: new drills, clearer 
 
 ## License
 
-Add a license of your choice (for example MIT) by creating a `LICENSE` file, and update this section to match.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
